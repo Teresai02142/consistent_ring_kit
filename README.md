@@ -62,3 +62,10 @@ no fallback node.
 - `ring.node_names -> list[str]`, `ring.virtual_node_count -> int`,
   `len(ring)`, `name in ring`, `iter(ring)` (insertion order).
 - `ring.get_node(name) -> RingNode | None`.
+
+## Design notes
+
+The window stores values eagerly rather than keeping running aggregates. Running
+sums drift with floating point over long streams, and recomputing from a small
+buffer is cheap enough that the drift is not worth the speed.
+
